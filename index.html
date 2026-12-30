@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ملصقات شركة شيخ الزور - MON (10x10 سم)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    padding: 20px;
+    color: #000;
+  }
+
+  /* لوحة التحكم (تختفي تلقائياً عند الطباعة) */
+  .controls {
+    max-width: 900px;
+    margin: 0 auto 25px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 4px solid #000;
+  }
+
+  .controls h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #222;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    font-size: 14px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-add { background: #1a56db; color: #fff; }
+  .btn-add:hover { background: #1e429f; }
+
+  .btn-add4 { background: #0e9f6e; color: #fff; }
+  .btn-add4:hover { background: #046c4e; }
+
+  .btn-print { background: #000; color: #fff; }
+  .btn-print:hover { background: #333; }
+
+  .btn-clear { background: #e02424; color: #fff; }
+  .btn-clear:hover { background: #c81e1e; }
+
+  .note {
+    text-align: center;
+    font-size: 12px;
+    color: #444;
+    margin-top: 10px;
+  }
+
+  /* ورقة الطباعة A4 */
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 6mm 4mm;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: space-between;
+    gap: 4mm 2mm;
+    direction: ltr;
+  }
+
+  /* تصميم الملصق بمقاس دقيق 10×10 سم */
+  .label-card {
+    width: 100mm;
+    height: 100mm;
+    border: 1px dashed #aaa;
+    padding: 2mm 3mm 3mm;
+    background: #fff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e02424;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* الشعار المتجهي المطابق للأصل */
+  .logo-area {
+    text-align: center;
+    padding-top: 0.5mm;
+    padding-bottom: 1.2mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mon-svg {
+    width: 68mm;
+    height: 17.5mm;
+    display: block;
+  }
+
+  .logo-sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+    margin-top: 0.6mm;
+    color: #000;
+  }
+
+  .logo-sub-2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 6.7pt;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    color: #000;
+  }
+
+  /* الجدول بدقة وحجم حروف مطابقة للصورة */
+  .label-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid #000;
+    flex-grow: 1;
+    table-layout: fixed;
+  }
+
+  .label-table th {
+    border: 1.5px solid #000;
+    padding: 4px 2px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-align: center;
+    color: #000;
+  }
+
+  .label-table td {
+    border: 1.2px solid #000;
+    padding: 3px 6px;
+    vertical-align: middle;
+    color: #000;
+  }
+
+  .label-table td.field-name {
+    width: 44%;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+
+  .label-table td.field-val {
+    width: 56%;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    font-weight: 800;
+  }
+
+  .footer-cell {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5pt;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    padding: 4px !important;
+  }
+
+  /* إعدادات الطباعة */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 4mm;
+    }
+
+    body {
+      background: #fff;
+      padding: 0;
+    }
+
+    .controls, .remove-btn {
+      display: none !important;
+    }
+
+    .sheet {
+      width: 100%;
+      min-height: auto;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+      gap: 4mm 0;
+    }
+
+    .label-card {
+      border: 1px dashed #777;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <h2>لوحة تعبئة وطباعة ملصقات MON (مقاس 10×10 سم على ورقة A4)</h2>
+  
+  <div class="form-grid">
+    <div class="form-group">
+      <label>ITEM NUMBER:</label>
+      <input type="text" id="itemNumber" value="KATRESS">
+    </div>
+    <div class="form-group">
+      <label>COLOUR NO.:</label>
+      <input type="text" id="colourNo" value="18">
+    </div>
+    <div class="form-group">
+      <label>METER:</label>
+      <input type="text" id="meter" value="58.9">
+    </div>
+    <div class="form-group">
+      <label>WIDTH:</label>
+      <input type="text" id="width" value="142CM">
+    </div>
+    <div class="form-group">
+      <label>LOTE NO.:</label>
+      <input type="text" id="loteNo" value="0004">
+    </div>
+    <div class="form-group">
+      <label>ROLL NO.:</label>
+      <input type="text" id="rollNo" value="52">
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-add" onclick="addLabel(1)">+ إضافة ملصق للورقة</button>
+    <button class="btn-add4" onclick="addLabel(4)">+ إضافة 4 ملصقات (ورقة كاملة)</button>
+    <button class="btn-print" onclick="window.print()">🖨️ طباعة الورقة (A4)</button>
+    <button class="btn-clear" onclick="clearSheet()">مسح الكل</button>
+  </div>
+
+  <div class="note">
+    ملاحظة للطباعة بالمقاس الحقيقي 10×10 سم: اضبط خيار <b>Scale (الحجم)</b> عند الطباعة على <b>100%</b> أو <b>Actual Size</b>.
+  </div>
+</div>
+
+<div class="sheet" id="sheet"></div>
+
+<script>
+  const MON_LOGO_SVG = `
+    <svg class="mon-svg" viewBox="0 0 420 108" xmlns="http://www.w3.org/2000/svg" aria-label="MON">
+      <defs>
+        <mask id="mon-cutout">
+          <rect x="0" y="0" width="420" height="108" fill="#fff"/>
+          <rect x="8" y="45" width="404" height="18" fill="#000"/>
+        </mask>
+      </defs>
+
+      <g mask="url(#mon-cutout)" fill="#000">
+        <!-- حرف M -->
+        <path d="M18 100 L18 96 L28 95 L28 14 L18 12 L18 8 L45 8 L78 72 L111 8 L138 8 L138 12 L128 14 L128 95 L138 96 L138 100 L102 100 L102 96 L114 95 L114 29 L78 99 L74 99 L39 29 L39 95 L51 96 L51 100 Z"/>
+        <!-- حرف O -->
+        <path d="M214 6 C256 6 280 26 280 54 C280 82 256 102 214 102 C172 102 148 82 148 54 C148 26 172 6 214 6 Z M214 14 C187 14 172 30 172 54 C172 78 187 94 214 94 C241 94 256 78 256 54 C256 30 241 14 214 14 Z"/>
+        <!-- حرف N -->
+        <path d="M292 100 L292 96 L303 95 L303 14 L292 12 L292 8 L322 8 L382 78 L382 14 L371 12 L371 8 L402 8 L402 12 L391 14 L391 100 L381 100 L313 22 L313 95 L324 96 L324 100 Z"/>
+      </g>
+
+      <!-- عبارة المنتصف -->
+      <text x="210" y="59"
+            text-anchor="middle"
+            font-family="Arial, Helvetica, sans-serif"
+            font-size="16.5"
+            font-weight="700"
+            letter-spacing="5.5"
+            fill="#000">YOUR BEST CHOICE</text>
+    </svg>
+  `;
+
+  function createLabelHTML(data) {
+    return `
+      <div class="label-card">
+        <button class="remove-btn" onclick="this.parentElement.remove()" title="حذف الملصق">×</button>
+        <div class="logo-area">
+          ${MON_LOGO_SVG}
+          <div class="logo-sub">SHEIKH AL-ZOUR</div>
+          <div class="logo-sub-2">COMPANY</div>
+        </div>
+        <table class="label-table">
+          <tr>
+            <th colspan="2">SHEIKH AL-ZOUR COMPANY</th>
+          </tr>
+          <tr>
+            <td class="field-name">ITEM NUMBER:</td>
+            <td class="field-val">${data.itemNumber}</td>
+          </tr>
+          <tr>
+            <td class="field-name">COLOUR NO.:</td>
+            <td class="field-val">${data.colourNo}</td>
+          </tr>
+          <tr>
+            <td class="field-name">METER:</td>
+            <td class="field-val">${data.meter}</td>
+          </tr>
+          <tr>
+            <td class="field-name">WIDTH:</td>
+            <td class="field-val">${data.width}</td>
+          </tr>
+          <tr>
+            <td class="field-name">LOTE NO.:</td>
+            <td class="field-val">${data.loteNo}</td>
+          </tr>
+          <tr>
+            <td class="field-name">ROLL NO.:</td>
+            <td class="field-val">${data.rollNo}</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="footer-cell">MADE IN CHINA</td>
+          </tr>
+        </table>
+      </div>
+    `;
+  }
+
+  function addLabel(count = 1) {
+    const data = {
+      itemNumber: document.getElementById('itemNumber').value.trim(),
+      colourNo: document.getElementById('colourNo').value.trim(),
+      meter: document.getElementById('meter').value.trim(),
+      width: document.getElementById('width').value.trim(),
+      loteNo: document.getElementById('loteNo').value.trim(),
+      rollNo: document.getElementById('rollNo').value.trim()
+    };
+
+    const sheet = document.getElementById('sheet');
+    for (let i = 0; i < count; i++) {
+      sheet.insertAdjacentHTML('beforeend', createLabelHTML(data));
+    }
+  }
+
+  function clearSheet() {
+    document.getElementById('sheet').innerHTML = '';
+  }
+
+  window.onload = function() {
+    addLabel(1);
+  };
+</script>
+
+</body>
+</html>
